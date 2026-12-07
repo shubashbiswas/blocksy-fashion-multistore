@@ -1,0 +1,154 @@
+/**
+ * Sui Suto / Blocksy Fashion Multistore — Cart, Checkout & My Account Styles
+ *
+ * Supports both Classic WooCommerce shortcodes and WooCommerce Cart/Checkout
+ * Blocks while keeping payment gateways, shipping calculators, coupons, and
+ * notices crisp and mobile-friendly.
+ *
+ * @package BlocksyFashionMultistore
+ * @since   0.5.0
+ */
+
+.bfm-checkout-delivery-banner {
+	margin-bottom: 1.5rem;
+	padding: 0.85rem 1.15rem;
+	background: var(--ss-secondary-background);
+	border-left: 3px solid var(--ss-primary);
+	color: var(--ss-text);
+	font-size: 0.9rem;
+}
+
+/* WooCommerce Notices */
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+	background-color: var(--ss-white);
+	border: 1px solid var(--ss-border);
+	border-top: 3px solid var(--ss-primary);
+	color: var(--ss-text);
+}
+
+/* Classic Cart & Checkout Cards */
+.bfm-woo-cart .cart_totals,
+.bfm-woo-checkout .woocommerce-checkout-review-order,
+.bfm-woo-checkout .col2-set,
+.bfm-woo-account .woocommerce-MyAccount-content,
+.bfm-woo-account .u-columns .u-column1,
+.bfm-woo-account .u-columns .u-column2 {
+	background: var(--ss-white);
+	border: 1px solid var(--ss-border);
+	padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.bfm-woo-cart table.shop_table,
+.bfm-woo-checkout table.shop_table,
+.bfm-woo-account table.shop_table {
+	border: 1px solid var(--ss-border);
+	background: var(--ss-white);
+}
+
+.bfm-woo-cart table.shop_table th,
+.bfm-woo-checkout table.shop_table th,
+.bfm-woo-account table.shop_table th {
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ss-text);
+	background: var(--ss-background);
+}
+
+/* Form Inputs & Selectors */
+.bfm-woo-cart input.input-text,
+.bfm-woo-checkout input.input-text,
+.bfm-woo-checkout textarea,
+.bfm-woo-checkout select,
+.bfm-woo-account input.input-text,
+.bfm-woo-account select {
+	min-height: 44px;
+	border: 1px solid var(--ss-border);
+	background-color: var(--ss-white);
+	color: var(--ss-text);
+	border-radius: var(--bfm-button-radius);
+}
+
+.bfm-woo-cart input.input-text:focus,
+.bfm-woo-checkout input.input-text:focus,
+.bfm-woo-checkout textarea:focus,
+.bfm-woo-account input.input-text:focus {
+	border-color: var(--ss-primary);
+}
+
+/* Checkout & Cart Primary Buttons */
+.bfm-woo-cart .checkout-button,
+.bfm-woo-checkout #place_order,
+.bfm-woo-account .button[type="submit"],
+.wc-block-components-button.contained {
+	background-color: var(--ss-primary);
+	color: var(--ss-white);
+	border: 1px solid var(--ss-primary);
+	border-radius: var(--bfm-button-radius);
+	font-family: var(--bfm-font-body);
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.bfm-woo-cart .checkout-button:hover,
+.bfm-woo-checkout #place_order:hover,
+.bfm-woo-account .button[type="submit"]:hover,
+.wc-block-components-button.contained:hover {
+	background-color: var(--ss-primary-dark);
+	border-color: var(--ss-primary-dark);
+	color: var(--ss-white);
+}
+
+/* WooCommerce Cart & Checkout Blocks Compatibility */
+.bfm-woo-blocks .wc-block-cart__submit-container,
+.bfm-woo-blocks .wp-block-woocommerce-cart-totals-block,
+.bfm-woo-blocks .wp-block-woocommerce-checkout-totals-block {
+	background: var(--ss-white);
+	border: 1px solid var(--ss-border);
+	padding: 1.5rem;
+}
+
+/* My Account Navigation */
+.bfm-woo-account .woocommerce-MyAccount-navigation ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--ss-border);
+	background: var(--ss-white);
+}
+
+.bfm-woo-account .woocommerce-MyAccount-navigation li {
+	border-bottom: 1px solid var(--ss-border);
+}
+
+.bfm-woo-account .woocommerce-MyAccount-navigation li:last-child {
+	border-bottom: none;
+}
+
+.bfm-woo-account .woocommerce-MyAccount-navigation li a {
+	display: block;
+	padding: 0.85rem 1.1rem;
+	font-size: 0.85rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ss-text);
+	text-decoration: none;
+}
+
+.bfm-woo-account .woocommerce-MyAccount-navigation li.is-active a,
+.bfm-woo-account .woocommerce-MyAccount-navigation li a:hover {
+	background: var(--ss-primary);
+	color: var(--ss-white);
+}
+
+@media (max-width: 767.98px) {
+	.bfm-woo-cart .checkout-button,
+	.bfm-woo-checkout #place_order {
+		width: 100%;
+	}
+}

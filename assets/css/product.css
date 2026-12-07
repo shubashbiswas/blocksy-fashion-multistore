@@ -1,0 +1,298 @@
+/**
+ * Sui Suto / Blocksy Fashion Multistore — WooCommerce Single Product Styles
+ *
+ * Styles the single product summary, variation swatches, size guide modal,
+ * quantity + Add to Cart actions, stock badge, shipping note, and accordions.
+ *
+ * @package BlocksyFashionMultistore
+ * @since   0.4.0
+ */
+
+.bfm-woo-single .product_title {
+	font-family: var(--bfm-font-heading);
+	font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+	line-height: 1.15;
+	color: var(--ss-text);
+}
+
+.bfm-woo-single .summary .price {
+	font-size: 1.3rem;
+	font-weight: 600;
+	color: var(--ss-text);
+}
+
+.bfm-woo-single .summary .price del {
+	color: var(--ss-muted);
+	font-weight: 400;
+}
+
+.bfm-woo-single .summary .price ins {
+	color: var(--ss-primary);
+	text-decoration: none;
+}
+
+.bfm-woo-single .woocommerce-product-rating .star-rating {
+	color: var(--ss-primary);
+}
+
+.bfm-woo-single .stock {
+	display: inline-block;
+	padding: 0.25rem 0.65rem;
+	font-size: 0.78rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	background: var(--ss-secondary-background);
+	color: var(--ss-text);
+	border: 1px solid var(--ss-border);
+}
+
+.bfm-woo-single .stock.out-of-stock {
+	background: #f5e6e8;
+	color: var(--ss-primary-dark);
+	border-color: var(--ss-primary);
+}
+
+/* Variation Swatches (Progressively Enhanced over Native Select) */
+.bfm-woo-single .variations td.value {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+}
+
+.bfm-swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+
+.bfm-swatch {
+	min-width: 44px;
+	min-height: 40px;
+	padding: 0.4rem 0.8rem;
+	background: var(--ss-white);
+	border: 1px solid var(--ss-border);
+	color: var(--ss-text);
+	font-family: var(--bfm-font-body);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	cursor: pointer;
+	border-radius: var(--bfm-button-radius);
+	transition: background-color var(--bfm-transition-fast), border-color var(--bfm-transition-fast), color var(--bfm-transition-fast);
+}
+
+.bfm-swatch:hover {
+	border-color: var(--ss-primary);
+}
+
+.bfm-swatch.is-selected {
+	background: var(--ss-primary);
+	border-color: var(--ss-primary);
+	color: var(--ss-white);
+}
+
+.bfm-swatch.is-disabled {
+	opacity: 0.4;
+	text-decoration: line-through;
+}
+
+.bfm-js-ready .bfm-swatch-select-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Size Guide Bar & Modal */
+.bfm-size-guide-bar {
+	margin: 0.75rem 0;
+}
+
+.bfm-size-guide-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.35rem 0;
+	background: transparent;
+	border: none;
+	border-bottom: 1px solid var(--ss-border);
+	color: var(--ss-text);
+	font-family: var(--bfm-font-body);
+	font-size: 0.8rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.bfm-size-guide-trigger:hover {
+	color: var(--ss-primary);
+	border-bottom-color: var(--ss-primary);
+}
+
+.bfm-modal {
+	border: none;
+	padding: 0;
+	width: min(92vw, 620px);
+	max-width: 620px;
+	background: var(--ss-white);
+	color: var(--ss-text);
+	box-shadow: 0 24px 60px rgba(52, 45, 42, 0.25);
+}
+
+.bfm-modal::backdrop {
+	background: rgba(52, 45, 42, 0.55);
+}
+
+.bfm-modal__dialog {
+	padding: 1.5rem 1.75rem;
+}
+
+.bfm-modal__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-bottom: 0.85rem;
+	border-bottom: 1px solid var(--ss-border);
+}
+
+.bfm-modal__title {
+	margin: 0;
+	font-family: var(--bfm-font-heading);
+	font-size: 1.35rem;
+}
+
+.bfm-modal__close {
+	width: 36px;
+	height: 36px;
+	background: transparent;
+	border: 1px solid var(--ss-border);
+	color: var(--ss-text);
+	font-size: 1.35rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.bfm-modal__body {
+	padding-top: 1rem;
+}
+
+.bfm-size-table-wrap {
+	overflow-x: auto;
+}
+
+.bfm-size-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+.bfm-size-table th,
+.bfm-size-table td {
+	padding: 0.65rem 0.75rem;
+	border-bottom: 1px solid var(--ss-border);
+	text-align: left;
+}
+
+.bfm-size-table thead th {
+	background: var(--ss-background);
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ss-primary);
+}
+
+/* Quantity & Add to Cart */
+.bfm-woo-single form.cart {
+	gap: 0.75rem;
+}
+
+.bfm-woo-single .quantity .qty {
+	min-height: 48px;
+	border: 1px solid var(--ss-border);
+	background: var(--ss-white);
+	color: var(--ss-text);
+}
+
+.bfm-woo-single .single_add_to_cart_button {
+	min-height: 48px;
+	background: var(--ss-primary);
+	color: var(--ss-white);
+	border: 1px solid var(--ss-primary);
+	border-radius: var(--bfm-button-radius);
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.bfm-woo-single .single_add_to_cart_button:hover {
+	background: var(--ss-primary-dark);
+	border-color: var(--ss-primary-dark);
+}
+
+/* Shipping Note & Accordions */
+.bfm-product-shipping-note {
+	margin: 1rem 0;
+	padding: 0.8rem 1rem;
+	border-left: 3px solid var(--ss-primary);
+	background: var(--ss-secondary-background);
+	font-size: 0.875rem;
+	color: var(--ss-text);
+}
+
+.bfm-product-accordions {
+	margin-top: 1.75rem;
+	border-top: 1px solid var(--ss-border);
+}
+
+.bfm-accordion {
+	border-bottom: 1px solid var(--ss-border);
+}
+
+.bfm-accordion__summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 0.95rem;
+	font-size: 0.84rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ss-text);
+	cursor: pointer;
+	list-style: none;
+}
+
+.bfm-accordion__summary::-webkit-details-marker {
+	display: none;
+}
+
+.bfm-accordion__icon {
+	font-size: 1.1rem;
+	line-height: 1;
+	transition: transform var(--bfm-transition-fast);
+}
+
+.bfm-accordion[open] .bfm-accordion__icon {
+	transform: rotate(45deg);
+}
+
+.bfm-accordion__body {
+	padding-bottom: 1rem;
+	font-size: 0.9rem;
+	line-height: 1.65;
+	color: var(--ss-text);
+}
+
+.bfm-accordion__body p {
+	margin: 0;
+}
+
+@media (max-width: 689.98px) {
+	.bfm-woo-single .single_add_to_cart_button {
+		width: 100%;
+	}
+}

@@ -1,0 +1,409 @@
+/**
+ * Sui Suto / Blocksy Fashion Multistore — Base Foundation, Header & Footer Styles
+ *
+ * Applies Sui Suto typography, buttons, sticky Blocksy Free header polish,
+ * announcement bar, and boutique footer styling without duplicating parent layout.
+ *
+ * @package BlocksyFashionMultistore
+ * @since   0.1.0
+ */
+
+/* Global Base & Overflow Protection */
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background-color: var(--ss-background);
+	color: var(--ss-text);
+	font-family: var(--bfm-font-body);
+	font-size: 16px;
+	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+
+#main-container {
+	overflow-x: clip;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4,
+.entry-title,
+.page-title,
+.ct-page-title {
+	font-family: var(--bfm-font-heading);
+	color: var(--ss-text);
+	font-weight: 500;
+	letter-spacing: -0.015em;
+}
+
+h5, h6 {
+	font-family: var(--bfm-font-body);
+	color: var(--ss-text);
+	font-weight: 600;
+}
+
+a {
+	transition: color var(--bfm-transition-fast), border-color var(--bfm-transition-fast);
+}
+
+:focus-visible {
+	outline: 2px solid var(--ss-primary);
+	outline-offset: 2px;
+}
+
+/* Global Buttons (DM Sans Medium + Subtle Letter Spacing) */
+.button,
+button.ct-button,
+a.ct-button,
+input[type="submit"],
+.wp-block-button__link {
+	font-family: var(--bfm-font-body);
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-size: 0.8125rem;
+	border-radius: var(--bfm-button-radius);
+	transition: background-color var(--bfm-transition-fast), color var(--bfm-transition-fast), border-color var(--bfm-transition-fast);
+}
+
+/* Brand Wordmark & Logo */
+.bfm-brand-logo,
+.site-branding .site-title a {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+	color: var(--ss-text);
+}
+
+.bfm-brand-logo__img,
+.site-branding .site-logo-container img {
+	display: block;
+	width: auto;
+	max-width: var(--bfm-logo-max-width);
+	height: auto;
+}
+
+.bfm-brand-logo--text,
+.site-branding .site-title {
+	font-family: var(--bfm-font-heading);
+	font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+	font-weight: 600;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	line-height: 1.1;
+	color: var(--ss-text);
+}
+
+.site-branding .site-title a:hover {
+	color: var(--ss-primary);
+}
+
+/* Shared Layout Containers */
+.bfm-container {
+	width: 100%;
+	max-width: var(--bfm-container-max);
+	margin-inline: auto;
+	padding-inline: var(--bfm-gutter);
+}
+
+.bfm-section {
+	padding-block: var(--bfm-section-space);
+}
+
+.bfm-section--compact {
+	padding-block: var(--bfm-section-space-sm);
+}
+
+.bfm-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Announcement Bar */
+.bfm-announcement-bar {
+	background: var(--bfm-announce-bg, var(--ss-primary));
+	color: var(--bfm-announce-fg, var(--ss-white));
+	font-family: var(--bfm-font-body);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-align: center;
+}
+
+.bfm-announcement-bar__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem 0.75rem;
+	padding-block: 0.5rem;
+}
+
+.bfm-announcement-bar__link {
+	color: inherit;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+	transition: border-color var(--bfm-transition-fast), opacity var(--bfm-transition-fast);
+}
+
+.bfm-announcement-bar__link:hover {
+	border-bottom-color: currentColor;
+	opacity: 0.92;
+}
+
+.bfm-announcement-bar__divider {
+	opacity: 0.6;
+}
+
+/* Blocksy Header Integration & Sticky Behavior */
+.ct-header {
+	position: sticky;
+	top: 0;
+	z-index: 90;
+	background-color: var(--ss-white);
+	border-bottom: 1px solid var(--ss-border);
+	transition: box-shadow var(--bfm-transition-fast), background-color var(--bfm-transition-fast);
+}
+
+body.admin-bar .ct-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	body.admin-bar .ct-header {
+		top: 46px;
+	}
+}
+
+.ct-header.is-scrolled {
+	box-shadow: var(--bfm-shadow-sticky);
+}
+
+.ct-header [data-row="middle"] {
+	background-color: var(--ss-white);
+	--height: 76px;
+}
+
+.ct-header .menu > li > a {
+	font-family: var(--bfm-font-body);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--ss-text);
+}
+
+.ct-header .menu > li > a:hover,
+.ct-header .menu > li.current-menu-item > a,
+.ct-header .menu > li.current-menu-ancestor > a {
+	color: var(--ss-primary);
+}
+
+.ct-header .sub-menu {
+	background-color: var(--ss-white);
+	border: 1px solid var(--ss-border);
+	box-shadow: var(--bfm-shadow-soft);
+}
+
+.ct-header .sub-menu li a {
+	font-size: 0.84rem;
+	font-weight: 400;
+	letter-spacing: 0.02em;
+	color: var(--ss-text);
+}
+
+.ct-header .sub-menu li a:hover {
+	color: var(--ss-primary);
+	background-color: var(--ss-background);
+}
+
+.ct-header .ct-header-cart .ct-dynamic-count-cart,
+.ct-header .ct-cart-item .ct-dynamic-count-cart {
+	background-color: var(--ss-primary);
+	color: var(--ss-white);
+}
+
+/* Mobile Offcanvas Navigation */
+#offcanvas {
+	background-color: var(--ss-background);
+	color: var(--ss-text);
+}
+
+#offcanvas .mobile-menu a {
+	font-family: var(--bfm-font-body);
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ss-text);
+}
+
+#offcanvas .mobile-menu a:hover {
+	color: var(--ss-primary);
+}
+
+/* Sui Suto Storefront Footer */
+.bfm-site-footer {
+	background-color: var(--ss-secondary-background);
+	color: var(--ss-text);
+	border-top: 1px solid var(--ss-border);
+	padding-block: clamp(3rem, 5vw, 4.5rem) clamp(2rem, 3vw, 2.75rem);
+}
+
+.bfm-footer-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+	gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.bfm-footer-brand__logo {
+	margin-bottom: 1rem;
+}
+
+.bfm-footer-brand__desc {
+	margin: 0 0 1.25rem;
+	max-width: 22rem;
+	font-size: 0.92rem;
+	line-height: 1.65;
+	color: var(--ss-text);
+}
+
+.bfm-footer-socials {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+}
+
+.bfm-footer-social-link {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.4rem 0.85rem;
+	border: 1px solid var(--ss-border);
+	background-color: var(--ss-background);
+	color: var(--ss-text);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+.bfm-footer-social-link:hover {
+	background-color: var(--ss-primary);
+	border-color: var(--ss-primary);
+	color: var(--ss-white);
+}
+
+.bfm-footer-col__title {
+	margin: 0 0 1rem;
+	font-family: var(--bfm-font-body);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ss-primary);
+}
+
+.bfm-footer-menu {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+
+.bfm-footer-menu a {
+	color: var(--ss-text);
+	text-decoration: none;
+	font-size: 0.92rem;
+}
+
+.bfm-footer-menu a:hover {
+	color: var(--ss-primary);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.bfm-footer-contact {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+	font-size: 0.92rem;
+}
+
+.bfm-footer-contact a {
+	color: var(--ss-text);
+	text-decoration: none;
+}
+
+.bfm-footer-contact a:hover {
+	color: var(--ss-primary);
+}
+
+.bfm-footer-bottom {
+	margin-top: clamp(2.25rem, 4vw, 3rem);
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--ss-border);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	font-size: 0.82rem;
+	color: var(--ss-muted);
+}
+
+.bfm-footer-payment {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.bfm-footer-payment__pill {
+	display: inline-block;
+	padding: 0.25rem 0.6rem;
+	background-color: var(--ss-background);
+	border: 1px solid var(--ss-border);
+	color: var(--ss-text);
+	font-size: 0.72rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* Blocksy Native Copyright Bar Alignment */
+.ct-footer [data-row="bottom"] {
+	background-color: var(--ss-text);
+	color: var(--ss-background);
+	font-size: 0.82rem;
+}
+
+.ct-footer [data-row="bottom"] a {
+	color: var(--ss-background);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

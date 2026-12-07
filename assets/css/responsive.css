@@ -1,0 +1,58 @@
+/**
+ * Sui Suto / Blocksy Fashion Multistore — Responsive Breakpoints
+ *
+ * Breakpoints cover 360px, 375px, 390px, 414px, 768px, 1024px, 1440px, and 1920px
+ * aligned with Blocksy parent breakpoints (999.98px / 689.98px).
+ *
+ * @package BlocksyFashionMultistore
+ * @since   0.1.0
+ */
+
+@media (max-width: 999.98px) {
+	:root {
+		--bfm-section-space: clamp(2.25rem, 5vw, 3.75rem);
+	}
+
+	.bfm-footer-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 689.98px) {
+	:root {
+		--bfm-logo-max-width: 128px;
+		--bfm-section-space: 2.1rem;
+		--bfm-gutter: 1rem;
+	}
+
+	.ct-header [data-row="middle"] {
+		--height: 64px;
+	}
+
+	.bfm-announcement-bar {
+		font-size: 0.7rem;
+		letter-spacing: 0.06em;
+	}
+
+	.bfm-announcement-bar__divider,
+	.bfm-announcement-bar__item--secondary {
+		display: none;
+	}
+
+	.bfm-footer-grid {
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+
+	.bfm-hero__actions .bfm-btn {
+		width: 100%;
+	}
+}
+
+@media (max-width: 390px) {
+	.bfm-brand-logo--text,
+	.site-branding .site-title {
+		font-size: 1.05rem;
+		letter-spacing: 0.18em;
+	}
+}

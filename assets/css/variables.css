@@ -1,0 +1,89 @@
+/**
+ * Sui Suto / Blocksy Fashion Multistore — Design System Tokens
+ *
+ * Establishes the canonical Sui Suto color palette, editorial typography stacks,
+ * spacing rhythm, and motion curves, and bridges them onto --bfm-* and Blocksy
+ * Free's :root custom properties (--theme-*). Per-site overrides from Storefront
+ * Settings are emitted dynamically in inc/branding.php.
+ *
+ * @package BlocksyFashionMultistore
+ * @since   0.1.0
+ */
+
+:root {
+	/* Canonical Sui Suto Brand Palette */
+	--ss-primary: #7B3447;
+	--ss-primary-dark: #642839;
+	--ss-background: #F7F3EE;
+	--ss-secondary-background: #E8DDD2;
+	--ss-text: #342D2A;
+	--ss-muted: #827871;
+	--ss-white: #FFFFFF;
+	--ss-border: #E5DCD4;
+
+	/* BFM Semantic Surface & Brand Tokens */
+	--bfm-bg-primary: var(--ss-background);
+	--bfm-bg-secondary: var(--ss-secondary-background);
+	--bfm-accent: var(--ss-primary);
+	--bfm-dark-brown: var(--ss-text);
+	--bfm-text-primary: var(--ss-text);
+	--bfm-text-secondary: var(--ss-muted);
+	--bfm-white: var(--ss-white);
+	--bfm-border: var(--ss-border);
+
+	--bfm-brand-primary: var(--ss-primary);
+	--bfm-brand-primary-hover: var(--ss-primary-dark);
+	--bfm-brand-secondary: var(--ss-text);
+	--bfm-brand-accent: var(--ss-primary);
+	--bfm-surface: var(--ss-background);
+	--bfm-surface-alt: var(--ss-secondary-background);
+	--bfm-surface-card: var(--ss-white);
+	--bfm-text: var(--ss-text);
+	--bfm-text-muted: var(--ss-muted);
+	--bfm-heading: var(--ss-text);
+
+	/* Typography Stacks */
+	--bfm-font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+	--bfm-font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+	/* Layout & Spacing Scale */
+	--bfm-container-max: 1340px;
+	--bfm-gutter: clamp(1rem, 3vw, 2.5rem);
+	--bfm-section-space: clamp(3rem, 6vw, 5.25rem);
+	--bfm-section-space-sm: clamp(2rem, 4vw, 3.25rem);
+
+	/* Geometry, Elevation & Motion */
+	--bfm-logo-max-width: 168px;
+	--bfm-button-radius: 2px;
+	--bfm-card-radius: 0px;
+	--bfm-card-ratio: 3 / 4;
+	--bfm-shadow-soft: 0 12px 30px -16px rgba(52, 45, 42, 0.14);
+	--bfm-shadow-sticky: 0 6px 20px -12px rgba(52, 45, 42, 0.12);
+	--bfm-transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+	--bfm-transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* Blocksy Parent Palette & Surface Bridge */
+	--theme-palette-color-1: var(--ss-primary);
+	--theme-palette-color-2: var(--ss-primary-dark);
+	--theme-palette-color-3: var(--ss-text);
+	--theme-palette-color-4: var(--ss-text);
+	--theme-palette-color-5: var(--ss-border);
+	--theme-palette-color-6: var(--ss-secondary-background);
+	--theme-palette-color-7: var(--ss-background);
+	--theme-palette-color-8: var(--ss-white);
+	--theme-text-color: var(--ss-text);
+	--theme-headings-color: var(--ss-text);
+	--theme-border-color: var(--ss-border);
+	--theme-link-initial-color: var(--ss-text);
+	--theme-link-hover-color: var(--ss-primary);
+	--theme-button-background-initial-color: var(--ss-primary);
+	--theme-button-background-hover-color: var(--ss-primary-dark);
+	--theme-button-text-initial-color: var(--ss-white);
+	--theme-button-text-hover-color: var(--ss-white);
+	--theme-button-border-radius: var(--bfm-button-radius);
+	--theme-form-field-background-color: var(--ss-white);
+	--theme-form-field-border-initial-color: var(--ss-border);
+	--theme-form-field-border-focus-color: var(--ss-primary);
+	--theme-font-family: var(--bfm-font-body);
+	--theme-normal-container-max-width: var(--bfm-container-max);
+}

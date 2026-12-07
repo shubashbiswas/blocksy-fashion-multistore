@@ -1,0 +1,22 @@
+# OS & Finder artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local archives, logs, and environment files
+*.zip
+*.tar.gz
+*.bak
+*.log
+.env
+.env.*
+
+# Optional package manager artifacts
+node_modules/
+vendor/
